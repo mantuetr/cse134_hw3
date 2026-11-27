@@ -1,21 +1,23 @@
-.future-page {
-    width: min(1100px, calc(100% - 3rem));
-    margin: 3rem auto;
+/* Flexbox: arranges future goals and sections
+   vertically with consistent spacing. */
+   .future-page {
+    width: min(1100px, calc(100% - var(--space-2xl)));
+    margin: var(--space-2xl) auto;
 
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: var(--space-xl);
 }
 
 .future-page h2 {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-md);
     font-size: 2rem;
     line-height: 1.3;
     color: var(--ink);
 }
 
 .future-page h3 {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-md);
     font-size: 1.3rem;
     color: var(--ink);
 }
@@ -25,31 +27,35 @@
 .future-page label {
     font-size: 1rem;
     line-height: 1.8;
-    color: black;
+    color: var(--text-color);
 }
 
+/* Shared styling for future page sections */
 .future-intro,
 .future-card,
 .dream-form,
 .future-note {
     box-sizing: border-box;
-    padding: 2rem;
-
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 6px 6px 0 var(--pink);
+    padding: var(--space-xl);
+    border: var(--border-main);
 }
 
 .future-intro {
     width: 100%;
     text-align: center;
     background: var(--cream);
+
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
 }
 
 .future-intro h2 {
     font-size: 2.5rem;
 }
 
+/* Grid: organizes future goals and the dream form
+   into equal-width columns for consistent alignment.
+   Changes to one column on smaller screens. */
 .future-card-grid {
     width: 100%;
     max-width: 800px;
@@ -57,7 +63,14 @@
 
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
+    gap: var(--space-xl);
+}
+
+.future-card,
+.dream-form {
+    min-width: 0;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small-card);
 }
 
 .career {
@@ -76,8 +89,10 @@
     background: var(--green);
 }
 
+/* Descendant combinator: controls paragraph
+   spacing inside future goal articles. */
 .future-card article p {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-md);
 }
 
 .future-card article p:last-child {
@@ -85,12 +100,12 @@
 }
 
 .travel ul {
-    padding-left: 1.5rem;
-    margin: 1rem 0;
+    padding-left: var(--space-lg);
+    margin: var(--space-md) 0;
 }
 
 .travel li {
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-sm);
 }
 
 .travel img {
@@ -98,36 +113,36 @@
     width: 100%;
     max-width: 300px;
     height: 220px;
-    margin: 1.5rem auto 0;
+    margin: var(--space-lg) auto 0;
     object-fit: cover;
 
     border: 5px solid var(--cream);
-    border-radius: 10px;
+    border-radius: var(--radius-image);
     box-sizing: border-box;
 }
 
 .dream-form fieldset {
     min-width: 0;
-    padding: 1rem;
+    padding: var(--space-md);
 
     background: var(--cream);
-    border: 2px solid var(--border);
-    border-radius: 10px;
+    border: var(--border-main);
+    border-radius: var(--radius-card);
 }
 
 .dream-form legend {
-    padding: 0.25rem 0.5rem;
+    padding: 0.25rem var(--space-sm);
     font-weight: bold;
     color: var(--ink);
 
     background: var(--cream);
-    border: 2px solid var(--border);
-    border-radius: 6px;
+    border: var(--border-main);
+    border-radius: var(--radius-sm);
 }
 
 .dream-form label {
     display: block;
-    margin-bottom: 0.4rem;
+    margin-bottom: var(--space-sm);
     font-weight: bold;
 }
 
@@ -135,30 +150,31 @@
 .dream-form textarea {
     box-sizing: border-box;
     width: 100%;
-    padding: 0.75rem;
+    padding: 0.75em;
 
     font: inherit;
-    color: var(--ink);
-    background: white;
+    color: var(--text-color);
+    background: var(--white);
 
-    border: 2px solid var(--border);
-    border-radius: 8px;
+    border: var(--border-main);
+    border-radius: var(--radius-image);
 }
 
 .dream-form textarea {
     resize: vertical;
 }
 
+/* Visible keyboard focus for form controls */
 .dream-form input:focus-visible,
 .dream-form textarea:focus-visible {
-    outline: 3px solid var(--pink);
-    outline-offset: 2px;
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
 }
 
 .dream-form button {
     display: block;
-    margin: 1.5rem auto 0;
-    padding: 0.75rem 1.5rem;
+    margin: var(--space-lg) auto 0;
+    padding: 0.7em 1.5em;
 
     font: inherit;
     font-weight: bold;
@@ -167,9 +183,9 @@
     color: var(--ink);
     background: var(--orange);
 
-    border: 2px solid var(--border);
-    border-radius: 8px;
-    box-shadow: 4px 4px 0 var(--border);
+    border: var(--border-main);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-button);
 }
 
 .dream-form button:hover {
@@ -178,21 +194,28 @@
 }
 
 .dream-form button:focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: 4px;
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
 }
+
 .future-note {
     width: 100%;
     max-width: 800px;
-    margin: 1rem auto;
+    margin: var(--space-md) auto;
+    padding: var(--space-2xl) var(--space-xl);
 
     text-align: center;
     background: var(--purple-light);
+
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-message);
 }
 
+/* Custom HTML element: displays the personal
+   message as a separate block of content. */
 personal-note {
     display: block;
-    margin-top: 1rem;
+    margin-top: var(--space-md);
 }
 
 personal-note p {
@@ -203,23 +226,26 @@ personal-note p {
     line-height: 1.8;
 }
 
+/* Responsive layout for smaller screens */
 @media (max-width: 768px) {
+
     .future-page {
-        width: calc(100% - 2rem);
-        margin: 2rem auto;
-        gap: 1.5rem;
+        width: calc(100% - var(--space-xl));
+        margin: var(--space-xl) auto;
+        gap: var(--space-lg);
     }
 
+    /* Stack future goals and form vertically */
     .future-card-grid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+        gap: var(--space-lg);
     }
 
     .future-intro,
     .future-card,
     .dream-form,
     .future-note {
-        padding: 1.5rem;
+        padding: var(--space-lg);
     }
 
     .future-intro h2 {

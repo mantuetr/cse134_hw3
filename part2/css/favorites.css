@@ -1,23 +1,25 @@
-.favorites-page {
-    width: min(1100px, calc(100% - 3rem));
-    margin: 3rem auto;
+/* Flexbox: arranges the introduction and favorite
+   content sections vertically with consistent spacing. */
+   .favorites-page {
+    width: min(1100px, calc(100% - var(--space-2xl)));
+    margin: var(--space-2xl) auto;
 
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: var(--space-xl);
 }
 
 .favorites-intro {
     box-sizing: border-box;
     width: 100%;
-    padding: 2rem;
+    padding: var(--space-xl);
 
     text-align: center;
     background: var(--cream);
 
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 6px 6px 0 var(--pink);
+    border: var(--border-main);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
 }
 
 .favorites-intro h2 {
@@ -26,77 +28,87 @@
     color: var(--ink);
 }
 
+/* Grid: organizes favorite topics into equal-width
+   columns for consistent alignment and easy browsing.
+   Changes to one column on smaller screens. */
 .favorites-card-grid {
     width: 100%;
-    max-width: 900px;
+    max-width: 800px;
     margin: 0 auto;
 
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 2rem;
+    gap: var(--space-xl);
 }
 
-.favorites-card-grid h2, h3{
+/* Descendant combinator: styles headings inside
+   the favorite topic cards. */
+.favorites-card-grid h2,
+.favorites-card-grid h3 {
     color: var(--ink);
 }
 
+/* Child combinator: applies card styling only
+   to direct section children of the grid. */
 .favorites-card-grid > section {
     box-sizing: border-box;
     min-width: 0;
-    padding: 1.5rem;
+    padding: var(--space-lg);
 
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 6px 6px 0 var(--pink);
+    border: var(--border-main);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-small-card);
 }
 
-#japanese-culture-section{
+#japanese-culture-section {
     background: var(--green);
 }
 
-#gumayusi-section{
+#gumayusi-section {
     background: var(--orange);
 }
 
-#movies-section{
+#movies-section {
     background: var(--sky);
 }
 
-#travel-section{
+#travel-section {
     background: var(--lavender);
 }
 
 .favorites-card-grid img {
     display: block;
     width: 200px;
-    height: 200px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
 
     margin: 0 auto;
 
     border: 5px solid var(--pink);
-    border-radius: 10px;
+    border-radius: var(--radius-image);
     box-sizing: border-box;
 }
 
 .video-details {
-    margin-top: 1.5rem;
+    margin-top: var(--space-lg);
     text-align: center;
 }
 
 .video-details summary {
     display: inline-block;
-    padding: 0.7rem 1.2rem;
+    padding: 0.7em 1.2em;
 
     font-weight: bold;
     cursor: pointer;
     color: var(--ink);
     background: var(--cream);
 
-    border: 2px solid var(--border);
-    border-radius: 8px;
-    box-shadow: 4px 4px 0 var(--pink);
+    border: var(--border-main);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-button);
 }
 
 .video-details summary:hover {
@@ -104,8 +116,8 @@
 }
 
 .video-details summary:focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: 4px;
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
 }
 
 .video-details iframe {
@@ -115,19 +127,36 @@
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
-    margin-top: 1rem;
+    margin-top: var(--space-md);
 
-    border: 2px solid var(--border);
-    border-radius: 8px;
+    border: var(--border-main);
+    border-radius: var(--radius-image);
 }
 
+/* Responsive layout for smaller screens */
 @media (max-width: 768px) {
+
     .favorites-page {
-        width: calc(100% - 2rem);
+        width: calc(100% - var(--space-xl));
+        margin: var(--space-xl) auto;
+        gap: var(--space-lg);
     }
 
+    .favorites-intro {
+        padding: var(--space-lg);
+    }
+
+    .favorites-intro h2 {
+        font-size: 2rem;
+    }
+
+    /* Stack topic cards for easier mobile reading */
     .favorites-card-grid {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+        gap: var(--space-lg);
+    }
+
+    .favorites-card-grid > section {
+        padding: var(--space-md);
     }
 }
